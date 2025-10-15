@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind Layout Utilities Showcase</title>
+    <link rel="stylesheet" href="./output.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    height: {
+                        'h-pin-1': '20rem',
+                        'h-pin-2': '15rem',
+                        'h-pin-3': '25rem',
+                        'h-pin-4': '30rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a; 
+            color: #e2e8f0; 
+            font-family: 'Inter', sans-serif;
+            padding-top: 5rem; 
+            padding-bottom: 4rem; 
+        }
+        .h-pin-1 { height: 20rem; }
+        .h-pin-2 { height: 15rem; }
+        .h-pin-3 { height: 25rem; }
+        .h-pin-4 { height: 30rem; }
+    </style>
+</head>
+<body>
+
+    <!-- 8. Sticky Navigation Bar (sticky top-0) -->
+    <header class="sticky top-0 z-50 w-full bg-gray-900 shadow-xl border-b border-indigo-500">
+        <div class="container mx-auto p-4 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-indigo-400">Layout Demo</h1>
+            <nav>
+                <a href="#video" class="mx-2 text-gray-300 hover:text-indigo-400 transition">Video</a>
+                <a href="#gallery" class="mx-2 text-gray-300 hover:text-indigo-400 transition">Gallery</a>
+                <a href="#print" class="mx-2 text-gray-300 hover:text-indigo-400 transition">Print</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. Centered Content Wrapper (container + mx-auto) -->
+    <main class="container mx-auto p-4 md:p-8">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-black mb-2 text-white">Advanced Tailwind CSS Layouts</h2>
+            <p class="text-indigo-300">Demonstrating responsive, fixed, and print utility classes in one file.</p>
+        </div>
+
+        <!-- 3. Square Profile Picture (aspect-square) -->
+        <section class="mb-12 flex items-center space-x-6 bg-gray-800 p-6 rounded-xl shadow-2xl">
+            <div class="w-32 md:w-40 aspect-square rounded-full overflow-hidden shadow-xl border-4 border-pink-500 transition duration-500 hover:rotate-3 hover:scale-105">
+                <img src="https://placehold.co/400x400/1e293b/fbcfe8?text=USER" alt="Profile Picture" class="w-full h-full object-cover">
+            </div>
+            <h2 class="text-3xl font-bold text-white">Aspect Square Profile Picture</h2>
+        </section>
+
+        <!-- 2. YouTube Video Embed (aspect-video) -->
+        <section id="video" class="mb-12">
+            <h2 class="text-3xl font-bold mb-4 text-indigo-300">16:9 Responsive Video (aspect-video)</h2>
+            <p class="mb-4 text-gray-400">The `aspect-video` utility ensures the video frame maintains a perfect 16:9 ratio, preventing black bars or content cropping.</p>
+            <!-- The aspect-video class is equivalent to aspect-w-16 / aspect-h-9 -->
+            <div class="aspect-video w-full rounded-xl overflow-hidden shadow-2xl ring-4 ring-indigo-500">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=h2R6YvT1V5e9nL98"
+                        title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                        class="w-full h-full">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- 4. Pinterest-style Gallery (columns-4 and gap-4) -->
+        <section id="gallery" class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 text-indigo-300">Pinterest Style Gallery (Responsive Columns)</h2>
+            <p class="mb-4 text-gray-400">Uses `columns-2 sm:columns-3 lg:columns-4` for a responsive masonry-style layout, with `gap-4` for spacing.</p>
+
+            <div class="columns-2 sm:columns-3 lg:columns-4 gap-4 p-4 bg-gray-900 rounded-xl shadow-inner">
+                <!-- Gallery Items -->
+                <div class="mb-4">
+                    <img src="https://placehold.co/400x500/293241/ffffff?text=Image+1" alt="Gallery Item" class="w-full h-auto rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                </div>
+                <div class="mb-4">
+                    <img src="https://placehold.co/400x350/293241/ffffff?text=Image+2" alt="Gallery Item" class="w-full h-auto rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                </div>
+                <div class="mb-4">
+                    <img src="https://placehold.co/400x600/293241/ffffff?text=Image+3" alt="Gallery Item" class="w-full h-auto rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                </div>
+                <div class="mb-4">
+                    <img src="https://placehold.co/400x250/293241/ffffff?text=Image+4" alt="Gallery Item" class="w-full h-auto rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                </div>
+                <div class="mb-4">
+                    <img src="https://placehold.co/400x450/293241/ffffff?text=Image+5" alt="Gallery Item" class="w-full h-auto rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                </div>
+                <div class="mb-4">
+                    <img src="https://placehold.co/400x300/293241/ffffff?text=Image+6" alt="Gallery Item" class="w-full h-auto rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                </div>
+                <div class="mb-4">
+                    <img src="https://placehold.co/400x550/293241/ffffff?text=Image+7" alt="Gallery Item" class="w-full h-auto rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                </div>
+                <div class="mb-4">
+                    <img src="https://placehold.co/400x400/293241/ffffff?text=Image+8" alt="Gallery Item" class="w-full h-auto rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                </div>
+            </div>
+        </section>
+
+        <!-- Print Layout Demonstration (View in Print Preview) -->
+        <section id="print" class="mt-20 p-6 bg-indigo-900/20 rounded-xl shadow-inner">
+            <h1 class="text-4xl font-extrabold text-indigo-400 mb-8">Print Layout Demonstrations</h1>
+            <p class="text-lg text-red-300 mb-8">*** To see these effects, use your browser's Print Preview (Ctrl+P or Cmd+P) ***</p>
+
+            <!-- 5. Multi-Section Resume (break-before-page) -->
+            <div class="bg-gray-800 p-6 rounded-xl shadow-xl mb-12">
+                <h2 class="text-3xl font-bold text-pink-300 mb-4">5. Multi-Section Resume (break-before-page)</h2>
+                <p class="text-sm text-gray-400 mb-6">Each of the following resume sections is forced to start on a new printed page.</p>
+
+                <!-- Section 1 -->
+                <div class="p-4 bg-gray-900 rounded-lg mb-4 shadow border border-gray-700">
+                    <h3 class="text-2xl font-semibold text-white">Section 1: Contact & Summary</h3>
+                    <p class="text-gray-300">This content is on Page 1 of the printed document.</p>
+                    <p class="text-gray-400 text-sm mt-1">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet quo, natus rem modi veritatis vitae. Voluptate assumenda fuga nihil.</p>
+                </div>
+
+                <!-- Section 2 - Forces new page -->
+                <div class="break-before-page p-4 bg-gray-900 rounded-lg mb-4 shadow border border-gray-700">
+                    <h3 class="text-2xl font-semibold text-white">Section 2: Professional Experience (Starts New Page)</h3>
+                    <p class="text-gray-300">This content is forced to start on Page 2 using the **break-before-page** utility.</p>
+                </div>
+
+                <!-- Section 3 - Forces new page -->
+                <div class="break-before-page p-4 bg-gray-900 rounded-lg shadow border border-gray-700">
+                    <h3 class="text-2xl font-semibold text-white">Section 3: Education & Skills (Starts New Page)</h3>
+                    <p class="text-gray-300">This content is forced to start on Page 3.</p>
+                </div>
+            </div>
+
+            <!-- 6. Blog Post (break-after) -->
+            <div class="bg-gray-800 p-6 rounded-xl shadow-xl mb-12">
+                <h2 class="text-3xl font-bold text-pink-300 mb-4">6. Blog Post Headings (break-after-all)</h2>
+                <p class="text-sm text-gray-400 mb-6">The main heading below will force a page break after it, ensuring the body content starts on a fresh page.</p>
+
+                <div class="bg-gray-900 p-4 rounded-lg shadow border border-gray-700">
+                    <!-- break-after-all forces a page break after this element -->
+                    <h1 class="break-after-all text-3xl font-extrabold text-red-400 mb-4 pb-2 border-b border-red-400">The Main Blog Title and Author</h1>
+                    <p class="text-gray-300">This is the beginning of the blog post body. It will always start on a new printed page immediately following the title, regardless of how much space the title took.</p>
+                    <p class="text-gray-300 mt-2">Filler text to make the page scrollable and printable. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia, et. Voluptate, dolorum.</p>
+                </div>
+            </div>
+
+            <!-- 7. Card Grid (break-inside-avoid) -->
+            <div class="bg-gray-800 p-6 rounded-xl shadow-xl">
+                <h2 class="text-3xl font-bold text-pink-300 mb-4">7. Card Grid (break-inside-avoid)</h2>
+                <p class="text-sm text-gray-400 mb-6">The cards are set to **break-inside-avoid** to ensure they don't split across a page break. You need to force a print page break to see this in action.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Card 1 - Will not break across print pages -->
+                    <div class="break-inside-avoid bg-gray-900 p-6 rounded-lg shadow-2xl transition duration-300 hover:scale-[1.02] border border-gray-700">
+                        <h3 class="text-xl font-bold text-indigo-400 mb-2">Card 1: Complete Unit</h3>
+                        <p class="text-gray-300">This card contains essential information that must be kept together when printed. Tailwind's `break-inside-avoid` prevents the content of this specific div from being split between two pages in the printed document.</p>
+                        <p class="text-gray-400 mt-2">More detail to increase the card's height and test the break property effectively in print preview. This text should not be separated from the heading by a page break.</p>
+                        <p class="text-gray-400 mt-2">Even more content to ensure the card is tall enough to potentially cause a break.</p>
+                    </div>
+
+                    <!-- Card 2 - Will not break across print pages -->
+                    <div class="break-inside-avoid bg-gray-900 p-6 rounded-lg shadow-2xl transition duration-300 hover:scale-[1.02] border border-gray-700">
+                        <h3 class="text-xl font-bold text-indigo-400 mb-2">Card 2: Atomic Data</h3>
+                        <p class="text-gray-300">This ensures data integrity and readability. No messy splits at the bottom of a page!</p>
+                        <p class="text-gray-400 mt-2">Filler content, filler content, filler content, filler content, filler content, filler content. Filler content, filler content, filler content, filler content, filler content, filler content.</p>
+                        <p class="text-gray-400 mt-2">Final sentence for height comparison.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Padding to push content further down to test sticky/fixed elements -->
+            <div class="h-96"></div>
+            <div class="h-96"></div>
+            <div class="h-96"></div>
+        </section>
+
+    </main>
+
+    <!-- 9. Fixed Footer (fixed bottom-0) -->
+    <footer class="fixed bottom-0 w-full bg-indigo-700 p-3 text-center text-white z-50 shadow-[0_-5px_15px_rgba(0,0,0,0.5)]">
+        <p class="text-sm font-medium">Fixed Footer | Designed with Tailwind CSS Layout Utilities | <span class="text-indigo-200">This stays at the bottom.</span></p>
+    </footer>
+
+</body>
+</html>

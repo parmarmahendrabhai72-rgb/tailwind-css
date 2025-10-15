@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind Interactivity Demo</title>
+    <link rel="stylesheet" href="./output.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Container -->
+    <div class="w-full max-w-xl space-y-10 bg-white p-8 sm:p-10 rounded-xl shadow-3xl ring-1 ring-gray-200">
+        <h1 class="text-3xl font-extrabold text-gray-800 text-center border-b pb-4 mb-6">
+            Tailwind Interactivity Showcase
+        </h1>
+
+        <!-- 1. Button with Hover, Focus, and Active States -->
+        <div>
+            <h2 class="text-xl font-bold mb-4 text-indigo-700">1. State Styling (Hover, Focus, Active)</h2>
+            <button class="w-full py-3 px-6 text-white font-semibold rounded-lg transition duration-300
+                           bg-indigo-600 shadow-md
+                           hover:bg-indigo-700 hover:shadow-lg
+                           focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50
+                           active:bg-indigo-800">
+                Interactive Button
+            </button>
+            <p class="mt-2 text-sm text-gray-500">Try clicking, holding, and tabbing to see the transitions.</p>
+        </div>
+
+        <!-- 2. Disabled Button -->
+        <div>
+            <h2 class="text-xl font-bold mb-4 text-indigo-700">2. Disabled State</h2>
+            <button disabled class="w-full py-3 px-6 text-white font-semibold rounded-lg transition duration-300
+                            bg-gray-400 shadow-md
+                            disabled:opacity-50 cursor-not-allowed">
+                Disabled Button (opacity-50)
+            </button>
+            <p class="mt-2 text-sm text-gray-500">The `disabled:opacity-50` class automatically reduces visibility.</p>
+        </div>
+
+        <!-- 3. Group Hover -->
+        <!-- The parent has the 'group' class. The element to be conditionally shown uses 'group-hover:' -->
+        <div class="group relative bg-indigo-50 p-6 rounded-xl border-2 border-indigo-200 shadow-inner overflow-hidden">
+            <h2 class="text-xl font-bold mb-2 text-indigo-800">3. Group Hover Visibility</h2>
+            <p class="text-indigo-600 mb-4">Hover over this entire light-blue box to reveal the hidden panel!</p>
+            
+            <!-- Hidden Div - Only appears when the parent (.group) is hovered -->
+            <div class="absolute inset-0 bg-indigo-700/90 backdrop-blur-sm flex items-center justify-center rounded-xl
+                        opacity-0 group-hover:opacity-100 transition-opacity duration-300
+                        text-white font-extrabold text-2xl sm:text-3xl tracking-wider pointer-events-none">
+                ✨ HIDDEN CONTENT REVEALED
+            </div>
+        </div>
+
+        <!-- 4. Peer Checked Toggle Switch -->
+        <div>
+            <h2 class="text-xl font-bold mb-4 text-indigo-700">4. Peer Checked Toggle Switch</h2>
+            <label for="toggle-switch" class="flex items-center justify-between cursor-pointer p-3 bg-gray-50 rounded-lg">
+                <span class="text-gray-700 font-medium text-lg">Enable Notifications</span>
+
+                <!-- Toggle Mechanism Container -->
+                <div class="relative">
+                    <!-- 4a. Hidden Checkbox (The Peer) -->
+                    <input type="checkbox" id="toggle-switch" class="sr-only peer">
+
+                    <!-- 4b. Track (Changes color when Peer is Checked) -->
+                    <div class="w-14 h-8 bg-gray-300 rounded-full peer-checked:bg-green-500 transition-colors duration-300 shadow-inner"></div>
+
+                    <!-- 4c. Knob (Moves when Peer is Checked) -->
+                    <div class="absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition-transform duration-300 ease-in-out
+                                peer-checked:translate-x-6 shadow-md border border-gray-100"></div>
+                </div>
+            </label>
+        </div>
+
+    </div>
+
+</body>
+</html>

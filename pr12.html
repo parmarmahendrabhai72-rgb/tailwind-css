@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS Accessibility Demo</title>
+    <link rel="stylesheet" href="./output.css">
+    <style>
+        .skip-link:focus {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            width: auto;
+            height: auto;
+            clip: auto;
+            z-index: 50;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            background-color: rgb(253 224 71); 
+            color: rgb(17 24 39);
+            text-decoration: none;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen antialiased">
+
+    <!-- 1. Skip to Content Link (Hidden by default, visible on focus) -->
+    <a href="#main-content" class="sr-only skip-link text-lg font-semibold transition duration-200">
+        Skip to main content
+    </a>
+
+    <header class="bg-indigo-700 shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Navigation (3. Visible Menu Names + Extra sr-only Labels) -->
+                <nav aria-label="Main Navigation">
+                    <ul class="flex space-x-4">
+                        <li>
+                            <a href="#" class="text-white hover:bg-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150">
+                                Dashboard <span class="sr-only">(current page)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-indigo-200 hover:bg-indigo-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">
+                                Projects <span class="sr-only">(view all client projects)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-indigo-200 hover:bg-indigo-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">
+                                Team <span class="sr-only">(manage your team members)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- 4. Icon-Only Button with sr-only label -->
+                <button
+                    class="p-2 rounded-full bg-indigo-600 text-white hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-indigo-700 focus:ring-white transition duration-150"
+                    aria-label="User Settings"
+                >
+                    <!-- sr-only provides a descriptive label for screen readers -->
+                    <span class="sr-only">Open user settings menu</span>
+                    <!-- Icon placeholder (using SVG for demo) -->
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="max-w-4xl mx-auto p-6 lg:p-10">
+        <h1 class="text-3xl font-extrabold text-indigo-800 mb-6">Accessibility Features Demo</h1>
+
+        <!-- 2. Accessible Form with aria-live and sr-only -->
+        <section class="bg-white p-6 rounded-xl shadow-2xl ring-4 ring-indigo-100 mt-8">
+            <h2 class="text-2xl font-bold mb-4 text-indigo-700">User Validation Form</h2>
+
+            <form id="validationForm" class="space-y-6">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-700">
+                        Username (min 5 characters)
+                    </label>
+                    <div class="mt-1">
+                        <input type="text" id="username" name="username" class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md p-2 border">
+                    </div>
+
+                    <!-- ARIA LIVE REGION FOR ERROR ANNOUNCEMENT -->
+                    <div id="username-error-container" role="alert" aria-live="assertive" class="mt-2 text-sm text-red-600 min-h-[1.5rem]">
+                        <!-- Error message content will be inserted here -->
+                        <span id="username-error-message" class="sr-only"></span>
+                    </div>
+
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150">
+                        Submit
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="mt-12 p-6 bg-white rounded-xl shadow-md">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">Screen Reader Explanation</h2>
+            <p class="mb-4">
+                The <code class="bg-gray-100 px-1 py-0.5 rounded">sr-only</code> class visually hides an element while leaving it available to screen readers.
+                It's crucial for accessibility because it provides context for visual-only elements (like icons) or adds supplemental information.
+            </p>
+            <p>
+                The <code class="bg-gray-100 px-1 py-0.5 rounded">aria-live="assertive"</code> attribute, used in the form's error container, signals to screen readers that changes to this region are important and should be announced immediately.
+                We pair it with <code class="bg-gray-100 px-1 py-0.5 rounded">sr-only</code> on the initial error message span so that the error text is present in the DOM but is only announced when JavaScript dynamically updates the content upon submission, avoiding unnecessary initial announcements.
+            </p>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('validationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const usernameInput = document.getElementById('username');
+            const errorMessageSpan = document.getElementById('username-error-message');
+            const errorContainer = document.getElementById('username-error-container');
+            const username = usernameInput.value;
+
+            // Clear previous errors
+            errorContainer.classList.remove('border-l-4', 'border-red-500', 'p-2', 'bg-red-50');
+            errorMessageSpan.textContent = '';
+            errorMessageSpan.classList.add('sr-only');
+            usernameInput.classList.remove('border-red-500');
+
+            if (username.length < 5) {
+                const message = 'Error: Username must be at least 5 characters long.';
+
+                // VISUAL ERROR UPDATE
+                errorContainer.classList.add('border-l-4', 'border-red-500', 'p-2', 'bg-red-50');
+                usernameInput.classList.add('border-red-500');
+
+                // ACCESSIBLE ANNOUNCEMENT (The content inside the aria-live region changes)
+                // 1. Visually show the error in the container
+                errorContainer.innerHTML = message + '<span id="username-error-message" class="sr-only"></span>';
+
+                // 2. Update the sr-only element to trigger the announcement (the content change does it)
+                // For demonstration, we'll ensure the hidden message is updated in the same container.
+                // The aria-live="assertive" on the parent container ensures the screen reader announces the change.
+
+                // Note: The previous innerHTML assignment effectively replaces the sr-only span, but the new content (the 'message' string) is what the screen reader announces due to the 'aria-live' change.
+                // For clarity and robustness, let's keep the error message visible for sighted users AND ensure the announcement happens.
+            } else {
+                // Success message simulation
+                errorContainer.classList.add('text-green-600', 'font-medium');
+                errorContainer.innerHTML = 'Success! Username validated.';
+                // Set aria-live to polite for non-critical success messages
+                errorContainer.setAttribute('aria-live', 'polite');
+
+                // Reset after a short period for visual effect
+                setTimeout(() => {
+                    errorContainer.innerHTML = '<span id="username-error-message" class="sr-only"></span>';
+                    errorContainer.classList.remove('text-green-600', 'font-medium');
+                    errorContainer.setAttribute('aria-live', 'assertive'); // Reset to assertive for future errors
+                }, 3000);
+            }
+        });
+
+        // Set up the firestore global variables to avoid runtime errors, even though firestore is not used
+        const __app_id = 'a11y-demo';
+        const __firebase_config = '{}';
+        const __initial_auth_token = undefined;
+    </script>
+</body>
+</html>

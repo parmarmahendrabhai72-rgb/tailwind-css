@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind Transforms Showcase</title>
+    <link rel="stylesheet" href="./output.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    scale: {
+                        '105': '1.05',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="min-h-screen p-4 sm:p-8">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-gray-800">Tailwind Transform Showcase</h1>
+            <p class="text-gray-500 mt-2">Hover over the elements below to see the effects.</p>
+        </header>
+
+        <!-- Banner with Skew Effect -->
+        <div class="bg-indigo-600 shadow-xl rounded-lg p-6 mb-12">
+            <div class="text-center">
+                <!-- 3. Use skew-x-6 to skew text for a banner. -->
+                <h2 class="text-3xl sm:text-4xl font-black text-white transform skew-x-6 inline-block tracking-wider">
+                    Dynamic Banner Skew
+                </h2>
+            </div>
+        </div>
+
+        <!-- Transform Grid Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+            <!-- Card Zoom (scale-105) -->
+            <div class="col-span-1">
+                <h3 class="text-xl font-semibold text-gray-700 mb-4 border-b pb-2">Card Zoom Effect (scale-105)</h3>
+                <!-- 2. Build a card that zooms in slightly (scale-105) when hovered. -->
+                <div class="bg-white p-6 rounded-xl shadow-2xl transition duration-500 ease-in-out hover:scale-105 transform cursor-pointer border border-gray-100 h-full">
+                    <h4 class="text-2xl font-bold text-indigo-600 mb-3">Project Alpha</h4>
+                    <p class="text-gray-600">
+                        This entire card scales up by 5% when hovered, creating a subtle, appealing interaction effect. It uses `hover:scale-105` and `duration-500`.
+                    </p>
+                    <div class="mt-4 flex justify-end">
+                        <button class="bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm shadow-md hover:bg-indigo-700 transition">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Rotate (rotate-45) -->
+            <div class="col-span-1 flex flex-col items-center">
+                <h3 class="text-xl font-semibold text-gray-700 mb-4 border-b pb-2 w-full text-center">Image Rotation (rotate-45)</h3>
+                <!-- 1. Apply rotate-45 to an image on hover. -->
+                <div class="w-40 h-40 bg-gray-300 rounded-full overflow-hidden shadow-xl flex items-center justify-center">
+                    <img
+                        class="w-full h-full object-cover transform transition duration-500 hover:rotate-45"
+                        src="https://placehold.co/160x160/2563EB/ffffff?text=Image"
+                        alt="Placeholder image that rotates 45 degrees on hover"
+                        onerror="this.onerror=null;this.src='https://placehold.co/160x160/2563EB/ffffff?text=Image';"
+                    >
+                </div>
+                <p class="text-sm text-gray-500 mt-4 text-center max-w-xs">
+                    The `hover:rotate-45` class handles the 45-degree turn, made smooth by the transition utility.
+                </p>
+            </div>
+
+            <!-- Combined Icon Animation -->
+            <div class="col-span-1 flex flex-col items-center">
+                <h3 class="text-xl font-semibold text-gray-700 mb-4 border-b pb-2 w-full text-center">Icon Combo Animation</h3>
+                <!-- 4. Combine rotate + scale to animate an icon on hover. -->
+                <div class="p-8 bg-white rounded-full shadow-2xl border border-gray-100 transition duration-500 transform hover:rotate-180 hover:scale-125 cursor-pointer">
+                    <!-- Example using a Lucide-react style SVG icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-pink-500">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+                <p class="text-sm text-gray-500 mt-4 text-center max-w-xs">
+                    This icon uses both `hover:rotate-180` and `hover:scale-125` for a spinning, enlarging effect.
+                </p>
+            </div>
+
+        </div> <!-- End Grid -->
+    </div>
+
+</body>
+</html>

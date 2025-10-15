@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind Flexbox Layouts</title>
+    <link rel="stylesheet" href="./output.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f8; 
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Navigation Bar with Evenly Spaced Menu Items (Using Flexbox) -->
+    <header class="bg-indigo-700 shadow-xl sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo/Branding -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold text-white tracking-wider">
+                        FlexLayout
+                    </a>
+                </div>
+                
+                <!-- Navigation Links (Flex Container) -->
+                <!-- Uses flex to align items and space-x to create horizontal gap -->
+                <nav class="hidden md:flex space-x-8 text-lg font-medium">
+                    <a href="#" class="text-indigo-200 hover:text-white transition duration-200 p-2 rounded-lg">Home</a>
+                    <a href="#" class="text-indigo-200 hover:text-white transition duration-200 p-2 rounded-lg">Features</a>
+                    <a href="#" class="text-indigo-200 hover:text-white transition duration-200 p-2 rounded-lg">Pricing</a>
+                    <a href="#" class="text-indigo-200 hover:text-white transition duration-200 p-2 rounded-lg">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button (Omitted complexity for single file, but structure is here) -->
+                <div class="md:hidden">
+                    <button class="text-white hover:text-indigo-200 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-white">
+                        <!-- Icon Placeholder (e.g., Hamburger SVG) -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content for Card Layout -->
+    <main class="max-w-6xl mx-auto p-8">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-8 text-center border-b-4 border-indigo-500 pb-2">
+            Responsive Card Layout
+        </h1>
+
+        <!-- 2. Card Layout (Horizontal Alignment & Wrapping on Small Screens) -->
+        <div class="flex flex-wrap justify-center gap-6">
+
+            <!-- Card Template -->
+            <!-- Card 1 -->
+            <div class="w-full sm:w-[95%] md:w-[calc(50%-12px)] lg:w-[calc(33.33%-16px)] xl:w-[calc(25%-18px)] 
+                        bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-500 hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                <h2 class="text-xl font-bold text-gray-900 mb-3">Flex Item One</h2>
+                <p class="text-gray-600">This card is designed to take up the full width on mobile, half the width on tablets, and fit three or four across on desktop displays.</p>
+                <button class="mt-4 w-full bg-indigo-500 text-white font-medium py-2 rounded-lg hover:bg-indigo-600 transition duration-150">Details</button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="w-full sm:w-[95%] md:w-[calc(50%-12px)] lg:w-[calc(33.33%-16px)] xl:w-[calc(25%-18px)] 
+                        bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-500 hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                <h2 class="text-xl font-bold text-gray-900 mb-3">Flex Item Two</h2>
+                <p class="text-gray-600">The `flex-wrap` utility is key here. Without it, all cards would be forced onto a single, overflowing horizontal line.</p>
+                <button class="mt-4 w-full bg-indigo-500 text-white font-medium py-2 rounded-lg hover:bg-indigo-600 transition duration-150">Details</button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="w-full sm:w-[95%] md:w-[calc(50%-12px)] lg:w-[calc(33.33%-16px)] xl:w-[calc(25%-18px)] 
+                        bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-500 hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                <h2 class="text-xl font-bold text-gray-900 mb-3">Flex Item Three</h2>
+                <p class="text-gray-600">The cards maintain equal spacing thanks to the parent container's `gap-6` utility, which applies spacing consistently.</p>
+                <button class="mt-4 w-full bg-indigo-500 text-white font-medium py-2 rounded-lg hover:bg-indigo-600 transition duration-150">Details</button>
+            </div>
+
+            <!-- Card 4 (Will only show on one line from large screens (xl) and above) -->
+            <div class="w-full sm:w-[95%] md:w-[calc(50%-12px)] lg:w-[calc(33.33%-16px)] xl:w-[calc(25%-18px)] 
+                        bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-500 hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                <h2 class="text-xl font-bold text-gray-900 mb-3">Flex Item Four</h2>
+                <p class="text-gray-600">This item demonstrates the fourth column, which is available on wider desktop monitors for maximum efficiency.</p>
+                <button class="mt-4 w-full bg-indigo-500 text-white font-medium py-2 rounded-lg hover:bg-indigo-600 transition duration-150">Details</button>
+            </div>
+            
+            <!-- Card 5 (Starts a new row on all except very small screens) -->
+            <div class="w-full sm:w-[95%] md:w-[calc(50%-12px)] lg:w-[calc(33.33%-16px)] xl:w-[calc(25%-18px)] 
+                        bg-white p-6 rounded-xl shadow-lg border-t-4 border-indigo-500 hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                <h2 class="text-xl font-bold text-gray-900 mb-3">Flex Item Five</h2>
+                <p class="text-gray-600">Testing the wrap functionality with an odd number of cards to ensure alignment and spacing remain correct.</p>
+                <button class="mt-4 w-full bg-indigo-500 text-white font-medium py-2 rounded-lg hover:bg-indigo-600 transition duration-150">Details</button>
+            </div>
+            
+        </div>
+    </main>
+    
+</body>
+</html>

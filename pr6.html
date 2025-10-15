@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS Effects Demo</title>
+    <link rel="stylesheet" href="./output.css">
+    <style>
+        .glow-hover:hover {
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.9), 0 0 15px rgba(139, 92, 246, 0.5);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; 
+        }
+        .blend-text {
+            font-size: 3rem; 
+        }
+        @media (min-width: 640px) {
+            .blend-text {
+                font-size: 5rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .blend-text {
+                font-size: 7rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8 text-white">
+
+    <div class="max-w-6xl mx-auto space-y-12">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-center mb-10 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
+            Tailwind CSS Effects Workshop
+        </h1>
+
+        <!-- 1. Hover Glow Button Effect -->
+        <div class="p-6 bg-gray-800 rounded-xl shadow-2xl">
+            <h2 class="text-2xl font-semibold mb-4 text-purple-300">1. Hover Glow Button Effect</h2>
+            <p class="mb-6 text-gray-300">
+                This button uses a custom CSS `box-shadow` property, triggered by the `glow-hover` class, combined with Tailwind's `shadow-xl` for a striking, vibrant glow on interaction.
+            </p>
+
+            <button
+                class="glow-hover px-8 py-3 rounded-full font-bold text-lg bg-indigo-600 text-white
+                       transition-all duration-300 ease-in-out transform hover:scale-105
+                       shadow-xl shadow-indigo-500/20 active:scale-95 focus:outline-none focus:ring-4 focus:ring-indigo-500"
+            >
+                Engage Hyperdrive
+            </button>
+        </div>
+
+        <!-- 2. Image Opacity Hover Effect -->
+        <div class="p-6 bg-gray-800 rounded-xl shadow-2xl">
+            <h2 class="text-2xl font-semibold mb-4 text-purple-300">2. Image Opacity Toggle</h2>
+            <p class="mb-6 text-gray-300">
+                The image is initially semi-transparent (`opacity-50`) and achieves full visibility (`hover:opacity-100`) on mouse hover or touch.
+            </p>
+
+            <div class="w-full h-48 sm:h-64 overflow-hidden rounded-lg shadow-2xl border border-gray-700">
+                <img
+                    src="https://placehold.co/800x600/374151/FFFFFF?text=Hover+To+Reveal+Details"
+                    onerror="this.onerror=null;this.src='https://placehold.co/800x600/374151/FFFFFF?text=Image+Load+Failed';"
+                    alt="Placeholder image for opacity effect"
+                    class="w-full h-full object-cover transition-opacity duration-500 opacity-50 hover:opacity-100 cursor-pointer"
+                >
+            </div>
+        </div>
+
+        <!-- 3. Mix Blend Mode Comparison -->
+        <div class="p-6 bg-gray-800 rounded-xl shadow-2xl">
+            <h2 class="text-2xl font-semibold mb-4 text-purple-300">3. Mix Blend Mode Comparison</h2>
+            <p class="mb-6 text-gray-300">
+                Comparing `mix-blend-multiply` and `mix-blend-overlay` on text over a multi-color gradient background to show how blending modes affect the underlying colors.
+            </p>
+
+            <div class="relative w-full rounded-xl overflow-hidden shadow-2xl h-80 flex justify-center items-center p-4">
+                <!-- Background Gradient (The base layer) -->
+                <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-pink-500"></div>
+
+                <div class="relative w-full flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-8">
+
+                    <!-- Multiply Example -->
+                    <div class="w-full sm:w-1/2 p-4 bg-yellow-300 rounded-xl shadow-lg">
+                        <p class="blend-text font-black leading-none text-red-700 mix-blend-multiply">
+                            MULTIPLY
+                        </p>
+                        <p class="text-sm mt-2 font-medium text-gray-800">Mix Blend: Multiply</p>
+                    </div>
+
+                    <!-- Overlay Example -->
+                    <div class="w-full sm:w-1/2 p-4 bg-yellow-300 rounded-xl shadow-lg">
+                        <p class="blend-text font-black leading-none text-red-700 mix-blend-overlay">
+                            OVERLAY
+                        </p>
+                        <p class="text-sm mt-2 font-medium text-gray-800">Mix Blend: Overlay</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
